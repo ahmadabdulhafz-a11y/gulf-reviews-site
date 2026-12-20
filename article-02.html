@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="data:,">
 <!-- == SHARED STYLES ==
@@ -11,7 +12,7 @@
      أي تعديل على الأنماط يجب أن يُطبّق في كل الملفات معاً. == -->
 <style>
 /* ==========================================================================
-   موقع تجريبي — ورقة الأنماط الوحيدة
+   مِقياس — ورقة الأنماط الوحيدة
    منطقي فقط (logical properties): يعمل في الاتجاهين دون نسخة ثانية.
    لا خطوط خارجية، لا صور خارجية، لا أي طلب شبكة من هذه الورقة.
    ========================================================================== */
@@ -462,38 +463,9 @@ img,svg{max-width:100%;height:auto;display:block}
   overflow-wrap:anywhere;
 }
 
-.code-row{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:.5rem;
-  min-width:0;
-  background:var(--accent-soft);
-  border:1px dashed #b6d4c7;
-  border-radius:var(--radius-sm);
-  padding-inline:.65rem;
-  padding-block:.45rem;
-}
 
-.code-label{
-  font-size:.74rem;
-  font-weight:700;
-  color:var(--accent-dark);
-  white-space:nowrap;
-  flex:none;
-}
 
-.code-value{
-  font-size:.9rem;
-  font-weight:700;
-  letter-spacing:.03em;
-  font-variant-numeric:tabular-nums;
-  direction:ltr;
-  unicode-bidi:isolate;
-  overflow-wrap:anywhere;
-  min-width:0;
-  color:var(--ink);
-}
+
 
 .actions{display:flex;gap:.55rem}
 
@@ -513,10 +485,6 @@ img,svg{max-width:100%;height:auto;display:block}
   text-align:center;
   transition:background-color .15s ease,color .15s ease,border-color .15s ease;
 }
-
-.btn-copy{background:var(--surface);border-color:var(--accent);color:var(--accent)}
-.btn-copy:hover{background:var(--accent-soft)}
-.btn-copy[data-copied="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
 
 .btn-buy{background:var(--accent);border-color:var(--accent);color:#fff}
 .btn-buy:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
@@ -759,12 +727,153 @@ img,svg{max-width:100%;height:auto;display:block}
   .article,.card,.product{box-shadow:none}
 }
 
+/* ---------- بطاقات المنتجات ---------- */
+.products{
+  list-style:none;
+  margin:0;
+  margin-block-start:1rem;
+  padding:0;
+  display:grid;
+  grid-template-columns:1fr;
+  gap:.9rem;
+}
+
+
+.card-band{
+  block-size:5.5rem;
+  background:linear-gradient(150deg,var(--tone) 0%,var(--tone-2) 100%);
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  padding-inline:1rem;
+}
+.card-band-num{
+  inline-size:2.2rem;
+  block-size:2.2rem;
+  border-radius:10px;
+  background:rgba(255,255,255,.18);
+  border:1px solid rgba(255,255,255,.22);
+  display:grid;
+  place-items:center;
+  color:#fff;
+  font-weight:700;
+  font-size:1rem;
+  line-height:1;
+}
+
+.pcard{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+}
+
+.pcard-head{
+  background:linear-gradient(150deg,var(--tone) 0%,var(--tone-2) 100%);
+  color:#fff;
+  padding:1.1rem 1rem;
+  display:flex;
+  align-items:flex-start;
+  gap:.8rem;
+}
+
+.pcard-num{
+  inline-size:2.4rem;
+  block-size:2.4rem;
+  flex:none;
+  border-radius:12px;
+  background:rgba(255,255,255,.18);
+  border:1px solid rgba(255,255,255,.22);
+  display:grid;
+  place-items:center;
+  font-weight:700;
+  font-size:1.08rem;
+  line-height:1;
+}
+
+.pcard-text{min-width:0}
+
+.pcard-title{
+  margin:0;
+  font-size:1.02rem;
+  font-weight:700;
+  line-height:1.5;
+  overflow-wrap:anywhere;
+}
+
+.pcard-kind{
+  display:block;
+  margin-block-start:.2rem;
+  font-size:.78rem;
+  line-height:1.6;
+  color:rgba(255,255,255,.82);
+}
+
+.pcard-body{
+  padding:1rem;
+  display:flex;
+  flex-direction:column;
+  gap:.6rem;
+  flex:1 1 auto;
+}
+
+.pcard-link{
+  align-self:flex-start;
+  font-size:.86rem;
+  font-weight:700;
+  color:var(--accent-dark);
+  text-underline-offset:3px;
+  min-block-size:32px;
+  display:inline-flex;
+  align-items:center;
+}
+
+.btn-store{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-block-size:44px;
+  padding-inline:.9rem;
+  border-radius:12px;
+  border:1px solid var(--accent);
+  background:var(--accent);
+  color:#fff;
+  font-family:inherit;
+  font-size:.88rem;
+  font-weight:700;
+  line-height:1.4;
+  text-align:center;
+  text-decoration:none;
+  cursor:pointer;
+}
+.btn-store:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
+
+.btn-store[disabled],
+.btn-store[aria-disabled="true"]{
+  background:var(--surface);
+  border-color:var(--line);
+  color:var(--ink-soft);
+  cursor:not-allowed;
+}
+
+.pcard-note{
+  margin:0;
+  font-size:.78rem;
+  line-height:1.7;
+  color:var(--ink-soft);
+}
+
+@media (min-width:600px){ .products{grid-template-columns:repeat(2,1fr)} }
+@media (min-width:960px){ .products{grid-template-columns:repeat(3,1fr)} }
 </style>
 <title>Rasasi Hawas For Him 100 مل: عطر مائي خشبي منعش للرجال — مِقياس</title>
-<meta name="description" content="مراجعات عربية موجزة لمنتجات المنزل والقهوة والسيارة، بمواصفات موثّقة من صفحات المصنّع، مكتوبة لقرّاء الخليج.">
+<meta name="description" content="عطر Rasasi Hawas For Him بحجم ١٠٠ مل من بيت عطور إماراتي، برائحة مائية خشبية. هذه المراجعة لمن يريد نسخة هواس الرجالية بالتحديد، وسط نسخ كثيرة متشابهة">
 </head>
 <body>
-
 
 <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
 
@@ -834,14 +943,12 @@ img,svg{max-width:100%;height:auto;display:block}
       <section class="product-box" aria-label="بيانات المنتج">
         <p><strong>رقم المنتج:</strong> #<bdi dir="ltr">02</bdi></p>
         <p>السعر يتغير، راجعه في صفحة الشراء.</p>
-        <p>الشراء: <bdi dir="ltr">Amazon.ae</bdi></p>
-        <button class="btn btn-buy" type="button" disabled aria-disabled="true">Amazon.ae</button>
-        <p class="caption">الزر غير مفعّل: لا يوجد رابط شراء حقيقي بعد.</p>
+        <a class="btn-store" href="https://store.rasasi.com.sa/en/wlqzamr/p2072824605" rel="noopener">تصفّح المنتج في المتجر الرسمي</a>
       </section>
 
       <section class="related" aria-labelledby="sources-title">
         <h2 id="sources-title">المصادر</h2>
-        <ul><li>صفحة المنتج في متجر رصاصي الرسمي — <a href="https://store.rasasi.com.sa/en/wlqzamr/p2072824605" rel="nofollow noopener" target="_blank" dir="ltr">https://store.rasasi.com.sa/en/wlqzamr/p2072824605</a></li><li>صفحة مجموعة هواس، قراءة ١٩ ديسمبر ٢٠٢٦ — <a href="https://store.rasasi.com.sa/en/hawas/c1167370103" rel="nofollow noopener" target="_blank" dir="ltr">https://store.rasasi.com.sa/en/hawas/c1167370103</a></li></ul>
+        <ul><li>صفحة المنتج في متجر رصاصي الرسمي — <bdi dir="ltr">https://store.rasasi.com.sa/en/wlqzamr/p2072824605</bdi></li><li>صفحة مجموعة هواس، قراءة ١٩ ديسمبر ٢٠٢٦ — <bdi dir="ltr">https://store.rasasi.com.sa/en/hawas/c1167370103</bdi></li></ul>
       </section>
 
       <section class="related" aria-labelledby="related-title">
@@ -859,7 +966,7 @@ img,svg{max-width:100%;height:auto;display:block}
 
 <footer class="site-footer">
   <div class="wrap">
-    <p><strong>مِقياس</strong> — مراجعات وعروض للخليج. بعض روابط الشراء قد تكون روابط تابعة، ولا تؤثر على رأينا.</p>
+    <p><strong>مِقياس</strong> — مراجعات وعروض لقرّاء الخليج.</p>
     <p>لا تتبّع، ولا ملفات تعريف ارتباط، ولا طلبات شبكة خارجية. كل الملفات محلية داخل مجلد الموقع.</p>
     <nav aria-label="روابط التذييل">
       <a href="index.html">الرئيسية</a>

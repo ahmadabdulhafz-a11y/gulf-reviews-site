@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="data:,">
 <!-- == SHARED STYLES ==
@@ -11,7 +12,7 @@
      أي تعديل على الأنماط يجب أن يُطبّق في كل الملفات معاً. == -->
 <style>
 /* ==========================================================================
-   موقع تجريبي — ورقة الأنماط الوحيدة
+   مِقياس — ورقة الأنماط الوحيدة
    منطقي فقط (logical properties): يعمل في الاتجاهين دون نسخة ثانية.
    لا خطوط خارجية، لا صور خارجية، لا أي طلب شبكة من هذه الورقة.
    ========================================================================== */
@@ -462,38 +463,9 @@ img,svg{max-width:100%;height:auto;display:block}
   overflow-wrap:anywhere;
 }
 
-.code-row{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:.5rem;
-  min-width:0;
-  background:var(--accent-soft);
-  border:1px dashed #b6d4c7;
-  border-radius:var(--radius-sm);
-  padding-inline:.65rem;
-  padding-block:.45rem;
-}
 
-.code-label{
-  font-size:.74rem;
-  font-weight:700;
-  color:var(--accent-dark);
-  white-space:nowrap;
-  flex:none;
-}
 
-.code-value{
-  font-size:.9rem;
-  font-weight:700;
-  letter-spacing:.03em;
-  font-variant-numeric:tabular-nums;
-  direction:ltr;
-  unicode-bidi:isolate;
-  overflow-wrap:anywhere;
-  min-width:0;
-  color:var(--ink);
-}
+
 
 .actions{display:flex;gap:.55rem}
 
@@ -513,10 +485,6 @@ img,svg{max-width:100%;height:auto;display:block}
   text-align:center;
   transition:background-color .15s ease,color .15s ease,border-color .15s ease;
 }
-
-.btn-copy{background:var(--surface);border-color:var(--accent);color:var(--accent)}
-.btn-copy:hover{background:var(--accent-soft)}
-.btn-copy[data-copied="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
 
 .btn-buy{background:var(--accent);border-color:var(--accent);color:#fff}
 .btn-buy:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
@@ -759,12 +727,153 @@ img,svg{max-width:100%;height:auto;display:block}
   .article,.card,.product{box-shadow:none}
 }
 
+/* ---------- بطاقات المنتجات ---------- */
+.products{
+  list-style:none;
+  margin:0;
+  margin-block-start:1rem;
+  padding:0;
+  display:grid;
+  grid-template-columns:1fr;
+  gap:.9rem;
+}
+
+
+.card-band{
+  block-size:5.5rem;
+  background:linear-gradient(150deg,var(--tone) 0%,var(--tone-2) 100%);
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  padding-inline:1rem;
+}
+.card-band-num{
+  inline-size:2.2rem;
+  block-size:2.2rem;
+  border-radius:10px;
+  background:rgba(255,255,255,.18);
+  border:1px solid rgba(255,255,255,.22);
+  display:grid;
+  place-items:center;
+  color:#fff;
+  font-weight:700;
+  font-size:1rem;
+  line-height:1;
+}
+
+.pcard{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+}
+
+.pcard-head{
+  background:linear-gradient(150deg,var(--tone) 0%,var(--tone-2) 100%);
+  color:#fff;
+  padding:1.1rem 1rem;
+  display:flex;
+  align-items:flex-start;
+  gap:.8rem;
+}
+
+.pcard-num{
+  inline-size:2.4rem;
+  block-size:2.4rem;
+  flex:none;
+  border-radius:12px;
+  background:rgba(255,255,255,.18);
+  border:1px solid rgba(255,255,255,.22);
+  display:grid;
+  place-items:center;
+  font-weight:700;
+  font-size:1.08rem;
+  line-height:1;
+}
+
+.pcard-text{min-width:0}
+
+.pcard-title{
+  margin:0;
+  font-size:1.02rem;
+  font-weight:700;
+  line-height:1.5;
+  overflow-wrap:anywhere;
+}
+
+.pcard-kind{
+  display:block;
+  margin-block-start:.2rem;
+  font-size:.78rem;
+  line-height:1.6;
+  color:rgba(255,255,255,.82);
+}
+
+.pcard-body{
+  padding:1rem;
+  display:flex;
+  flex-direction:column;
+  gap:.6rem;
+  flex:1 1 auto;
+}
+
+.pcard-link{
+  align-self:flex-start;
+  font-size:.86rem;
+  font-weight:700;
+  color:var(--accent-dark);
+  text-underline-offset:3px;
+  min-block-size:32px;
+  display:inline-flex;
+  align-items:center;
+}
+
+.btn-store{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-block-size:44px;
+  padding-inline:.9rem;
+  border-radius:12px;
+  border:1px solid var(--accent);
+  background:var(--accent);
+  color:#fff;
+  font-family:inherit;
+  font-size:.88rem;
+  font-weight:700;
+  line-height:1.4;
+  text-align:center;
+  text-decoration:none;
+  cursor:pointer;
+}
+.btn-store:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
+
+.btn-store[disabled],
+.btn-store[aria-disabled="true"]{
+  background:var(--surface);
+  border-color:var(--line);
+  color:var(--ink-soft);
+  cursor:not-allowed;
+}
+
+.pcard-note{
+  margin:0;
+  font-size:.78rem;
+  line-height:1.7;
+  color:var(--ink-soft);
+}
+
+@media (min-width:600px){ .products{grid-template-columns:repeat(2,1fr)} }
+@media (min-width:960px){ .products{grid-template-columns:repeat(3,1fr)} }
 </style>
-<title>حامل UGREEN MagSafe للسيارة: خطاف لفتحة التكييف ودوران 360° — مِقياس</title>
-<meta name="description" content="مراجعات عربية موجزة لمنتجات المنزل والقهوة والسيارة، بمواصفات موثّقة من صفحات المصنّع، مكتوبة لقرّاء الخليج.">
+<title>كبسولات ستاربكس بلوند إسبريسو من نسبرسو: تحميص فاتح وشدّة 6 — مِقياس</title>
+<meta name="description" content="كبسولات ستاربكس بلوند إسبريسو من نسبرسو، عبوة من عشر كبسولات بتحميص فاتح وشدّة 6. هذه المراجعة لمن لديه آلة نسبرسو أصلية ويريد إسبريسو أخف في الصباح. ">
 </head>
 <body>
-
 
 <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
 
@@ -792,56 +901,54 @@ img,svg{max-width:100%;height:auto;display:block}
         <a href="index.html">الرئيسية</a><span aria-hidden="true">/</span><a href="index.html#products">المنتجات</a><span aria-hidden="true">/</span><span>#<bdi dir="ltr">04</bdi></span>
       </nav>
 
-      <h1 id="article-title">حامل <bdi dir="ltr">UGREEN MagSafe</bdi> للسيارة: خطاف لفتحة التكييف ودوران <bdi dir="ltr">360°</bdi></h1>
+      <h1 id="article-title">كبسولات ستاربكس بلوند إسبريسو من نسبرسو: تحميص فاتح وشدّة <bdi dir="ltr">6</bdi></h1>
 
       <div class="article-meta">
-        <span class="pill">مراجعة ملحق سيارة</span>
+        <span class="pill">مراجعة قهوة</span>
         <span>المنتج #<bdi dir="ltr">04</bdi></span>
         <span aria-hidden="true">·</span>
         <span>تاريخ قراءة المصادر: ١٩ ديسمبر ٢٠٢٦</span>
       </div>
 
-      <p class="lede">حامل جوال مغناطيسي من <bdi dir="ltr">UGREEN</bdi> لفتحة التكييف، بخطاف معدني ودوران <bdi dir="ltr">360</bdi> درجة ومغناطيس <bdi dir="ltr">N52</bdi>. هذه المراجعة لمن يريد جواله أمامه للملاحة داخل السيارة بدون حامل على الزجاج. تجد فيها المواصفات المنشورة على صفحة <bdi dir="ltr">UGREEN</bdi> الرسمية، ولمن يناسب ولمن لا يناسب، وأسئلة شائعة، وفارقًا واضحًا بين المواصفة والتجربة.</p>
+      <p class="lede">كبسولات ستاربكس بلوند إسبريسو من نسبرسو، عبوة من عشر كبسولات بتحميص فاتح وشدّة <bdi dir="ltr">6</bdi>. هذه المراجعة لمن لديه آلة نسبرسو أصلية ويريد إسبريسو أخف في الصباح. تجد فيها ما تؤكده صفحة ستاربكس الرسمية، وما لا تذكره، ولمن تناسب ولمن لا تناسب.</p>
 
       <div class="article-body">
 
-        <h2>المشكلة التي يحلها</h2>
-        <p>إذا كنت ترفع جوالك من الحامل في كل مرة تنزل، أو كان حامل الزجاج يحجب خط نظرك، أو تحتاج إلى إدارة الجوال بيدك لترى الخريطة، فالمشكلة في طريقة التثبيت نفسها. هنا التثبيت في فتحة التكييف بمغناطيس: الجوال يلتصق في مكانه، والشاشة تتجه كما تريد بالدوران.</p>
+        <h2>المشكلة التي يتناولها</h2>
+        <p>إذا كان إسبريسو الصباح يخرج مرًّا عندك، أو تفضل كوبًا أخف بدون حليب وسكر، فصفحة العلامة تصف هذا التحميص بأنه أخف قوامًا وأكثر نعومة (<bdi dir="ltr">Lighter-bodied and mellow</bdi>)، وملاءمته لك قرارك أنت. والكوب المذكور في الصفحة صغير <bdi dir="ltr">40</bdi> مل أو لونغو <bdi dir="ltr">110</bdi> مل على الكبسولة نفسها.</p>
 
-        <h2>ما يقدمه</h2>
-        <ul><li>مغناطيس نيوديميوم <bdi dir="ltr">N52</bdi>.</li><li>دوران <bdi dir="ltr">360</bdi> درجة لتوجيه الشاشة.</li><li>خطاف معدني ممتد يناسب ريش الفتحة حتى <bdi dir="ltr">26</bdi> مم عمقًا و<bdi dir="ltr">4</bdi> مم عرضًا.</li><li>الصفحة تستثني الفتحات الدائرية ذات الريش الشعاعي، والفتحات التي فيها ريشين فقط.</li><li>غطاء <bdi dir="ltr">PC</bdi> ناعم يحمي ريش الفتحة من الخدش.</li><li>توافق معلن: <bdi dir="ltr">iPhone 17/16/15/14/13/12 Pro Max</bdi> وحافظات <bdi dir="ltr">MagSafe</bdi>، وحلقتان مغناطيسيتان داخل العلبة توسّع الاستخدام لجوالات أخرى مثل <bdi dir="ltr">Galaxy S25/S24/S23</bdi>.</li><li>في العلبة: الحامل + حلقتان مغناطيسيتان + دليل استخدام، وضمان <bdi dir="ltr">24</bdi> شهرًا كما تذكره صفحة الموديل الرسمية.</li></ul>
+        <h2>ما تقدمه</h2>
+        <ul><li>عبوة من <bdi dir="ltr">10</bdi> كبسولات (<bdi dir="ltr">sleeve of 10 capsules</bdi>).</li><li>تحميص بلوند فاتح، وصفه المنشور: قوام أخف وطعم ناعم (<bdi dir="ltr">Lighter-bodied and mellow</bdi>).</li><li>شدّة <bdi dir="ltr">6</bdi> ضمن فئة <bdi dir="ltr">Blonde</bdi> (<bdi dir="ltr">4–6</bdi>).</li><li>بن <bdi dir="ltr">100%</bdi> أرابيكا.</li><li>من أمريكا اللاتينية.</li><li>كبسولات من <bdi dir="ltr">80%</bdi> ألمنيوم معاد تدويره.</li><li>تحضير: إسبريسو <bdi dir="ltr">40</bdi> مل أو لونغو <bdi dir="ltr">110</bdi> مل في آلة نسبرسو.</li><li>متوافقة مع موديلات <bdi dir="ltr">Nespresso Original</bdi> المذكورة بالاسم في الصفحة، ولا شيء أوسع من ذلك.</li></ul>
 
         <h2 id="specs-title">جدول المواصفات</h2>
-        <table aria-labelledby="specs-title"><thead><tr><th scope="col">البند</th><th scope="col">القيمة</th></tr></thead><tbody><tr><th scope="row"><bdi dir="ltr">SKU</bdi></th><td><bdi dir="ltr">45141</bdi></td></tr><tr><th scope="row">اللون</th><td>أسود</td></tr><tr><th scope="row">نوع التثبيت</th><td>فتحة التكييف</td></tr><tr><th scope="row">المغناطيس</th><td>نيوديميوم <bdi dir="ltr">N52</bdi></td></tr><tr><th scope="row">الدوران</th><td><bdi dir="ltr">360°</bdi></td></tr><tr><th scope="row">مقاس الريش المدعوم</th><td>حتى <bdi dir="ltr">26</bdi> مم عمقًا و<bdi dir="ltr">4</bdi> مم عرضًا</td></tr><tr><th scope="row">الفتحات غير المدعومة</th><td>دائرية بريش شعاعي، أو بريشين فقط</td></tr><tr><th scope="row">الجوالات المعلنة</th><td><bdi dir="ltr">iPhone 17/16/15/14/13/12 Pro Max</bdi> وحافظات <bdi dir="ltr">MagSafe</bdi>؛ <bdi dir="ltr">Galaxy S25/S24/S23</bdi> مع الحلقات</td></tr><tr><th scope="row">محتويات العلبة</th><td>الحامل + حلقتان مغناطيسيتان + دليل استخدام</td></tr><tr><th scope="row">الضمان</th><td><bdi dir="ltr">24</bdi> شهرًا</td></tr></tbody></table>
-        <div class="notice"><strong>تنبيه على رقم الموديل:</strong> رقم الموديل <bdi dir="ltr">45141</bdi> مأخوذ من صفحة <bdi dir="ltr">UGREEN</bdi> الرسمية. تحقق من رقم الموديل على صفحة الشراء قبل الطلب.</div>
+        <table aria-labelledby="specs-title"><thead><tr><th scope="col">البند</th><th scope="col">القيمة</th></tr></thead><tbody><tr><th scope="row">عدد الكبسولات</th><td><bdi dir="ltr">10</bdi> كبسولات في العبوة</td></tr><tr><th scope="row">التحميص</th><td>بلوند / فاتح</td></tr><tr><th scope="row">الشدّة</th><td><bdi dir="ltr">6</bdi></td></tr><tr><th scope="row">المكوّن</th><td>بن <bdi dir="ltr">100%</bdi> أرابيكا</td></tr><tr><th scope="row">المنشأ</th><td>أمريكا اللاتينية</td></tr><tr><th scope="row">مادة الكبسولة</th><td><bdi dir="ltr">80%</bdi> ألمنيوم معاد تدويره</td></tr><tr><th scope="row">حجم الكوب</th><td>إسبريسو <bdi dir="ltr">40</bdi> مل أو لونغو <bdi dir="ltr">110</bdi> مل</td></tr><tr><th scope="row">التوافق</th><td>موديلات <bdi dir="ltr">Nespresso Original</bdi> المذكورة بالاسم: <bdi dir="ltr">Citiz</bdi>، <bdi dir="ltr">Pixie</bdi>، <bdi dir="ltr">Inissia</bdi>، <bdi dir="ltr">Creatista</bdi>، <bdi dir="ltr">Pixie-Titan</bdi>، <bdi dir="ltr">Essenza-mini</bdi>، <bdi dir="ltr">Creatista Plus</bdi>، <bdi dir="ltr">Lattissima One</bdi>، <bdi dir="ltr">Gran Lattissima</bdi>، <bdi dir="ltr">Ispirazion</bdi>. ولا شيء أوسع من هذه القائمة</td></tr></tbody></table>
+        <div class="notice"><strong>تنبيه على العبوة:</strong> العبوة الموصوفة على صفحة العلامة: <bdi dir="ltr">10</bdi> كبسولات. تحقق من العبوة المصوّرة والمكتوبة (١٠ كبسولات) على صفحة الشراء قبل الطلب.</div>
 
         <h2>من يناسبه ومن لا يناسبه</h2>
         <h3>يناسبه</h3>
-        <ul><li>سيارة بفتحة تكييف أفقية أو عمودية بريش في حدود <bdi dir="ltr">26</bdi> مم × <bdi dir="ltr">4</bdi> مم (مقاس الريش المدعوم).</li><li>مستخدم آيفون <bdi dir="ltr">12</bdi> أو أحدث بحافظة <bdi dir="ltr">MagSafe</bdi> (الجوالات المعلنة).</li><li>مستخدم أندرويد مستعد للصق الحلقة المرفقة على الحافظة أو الجهاز (الحلقتان في العلبة، و<bdi dir="ltr">Galaxy S25/S24/S23</bdi> مذكورة).</li></ul>
+        <ul><li>من لديه آلة نسبرسو أصلية من المذكورة بالاسم (بند التوافق).</li><li>من يفضّل تحميصًا فاتحًا وشدّة <bdi dir="ltr">6</bdi> (بندا التحميص والشدّة).</li><li>من يريد كوبًا صغيرًا <bdi dir="ltr">40</bdi> مل أو لونغو <bdi dir="ltr">110</bdi> مل (بند حجم الكوب).</li></ul>
         <h3>لا يناسبه</h3>
-        <ul><li>فتحة دائرية بريش شعاعي (غير مدعومة في بند المزايا).</li><li>فتحة فيها ريشين فقط (غير مدعومة في بند المزايا).</li><li>من يريد تثبيتًا على الزجاج أو لوحة القيادة، فنوع التثبيت في الجدول «فتحة التكييف».</li></ul>
+        <ul><li>من يريد تحميصًا غامقًا أو شدّة أعلى (الشدّة <bdi dir="ltr">6</bdi>، والتحميص فاتح).</li><li>من لديه آلة نسبرسو من خط <bdi dir="ltr">Vertuo</bdi> — الصفحة تسرد آلات النسبرسو الأصلية بالاسم ولا تذكر <bdi dir="ltr">Vertuo</bdi> (بند التوافق).</li><li>من يريد نكهات مضافة — المكوّن بن أرابيكا فقط (بند المكوّن).</li></ul>
 
         <h2>أسئلة شائعة</h2>
-        <ol><li>هل يثبت على فتحة سيارتي؟ الريش المدعومة حتى <bdi dir="ltr">26</bdi> مم عمقًا و<bdi dir="ltr">4</bdi> مم عرضًا، والفتحات الدائرية ذات الريش الشعاعي أو ذات الريشين غير مدعومة.</li><li>هل يناسب جوال أندرويد؟ الصفحة تذكر <bdi dir="ltr">Galaxy S25/S24/S23</bdi> مع الحلقات المغناطيسية المرفقة.</li><li>كم قوة المغناطيس؟ الصفحة تذكر نيوديوم <bdi dir="ltr">N52</bdi>، ولا تنشر رقمًا لقوة السحب في نصها.</li><li>هل يخدش فتحة التكييف؟ الصفحة تذكر غطاء <bdi dir="ltr">PC</bdi> ناعم يمنع الخدش.</li><li>هل يوجد ضمان؟ <bdi dir="ltr">24</bdi> شهرًا حسب صفحة الموديل الرسمية، ودليل استخدام في العبوة؛ اسأل البائع عن سريانه على عرض الشراء.</li></ol>
+        <ol><li>كم كبسولة في العبوة؟ <bdi dir="ltr">10</bdi> كبسولات.</li><li>تناسب أي آلة؟ آلات نسبرسو الأصلية المذكورة بالاسم في الصفحة (<bdi dir="ltr">Citiz</bdi>، <bdi dir="ltr">Pixie</bdi>، <bdi dir="ltr">Inissia</bdi>، <bdi dir="ltr">Creatista</bdi>، <bdi dir="ltr">Essenza-mini</bdi>، <bdi dir="ltr">Lattissima One</bdi> وغيرها).</li><li>هل هي قوية أم خفيفة؟ شدّة <bdi dir="ltr">6</bdi> وتحميص فاتح، وصفها المنشور: قوام أخف وطعم ناعم.</li><li>من أين البن؟ أمريكا اللاتينية، بن أرابيكا <bdi dir="ltr">100%</bdi>.</li><li>هل الكبسولات قابلة لإعادة التدوير؟ مصنوعة من <bdi dir="ltr">80%</bdi> ألمنيوم معاد تدويره، والصفحة تحيل إلى برنامج إعادة التدوير.</li></ol>
 
       </div>
 
       <aside class="verdict" aria-labelledby="verdict-title">
         <h2 id="verdict-title">الحكم</h2>
-        <p>حامل قراره بسيط: مغناطيس <bdi dir="ltr">N52</bdi>، ودوران <bdi dir="ltr">360</bdi> درجة، وخطاف معلن لريش حتى <bdi dir="ltr">26</bdi> مم عمقًا و<bdi dir="ltr">4</bdi> مم عرضًا، مع استثناء الفتحات الدائرية ذات الريش الشعاعي والفتحات ذات الريشين. أكبر عامل عندك هو فتحة سيارتك: إذا كانت الريش في حدود المقاس المعلن فهو يناسبك، وإذا كانت الفتحة دائرية أو بريشين فابحث عن غيره. والضمان المذكور في صفحة الموديل الرسمية <bdi dir="ltr">24</bdi> شهرًا، ولم نتحقق من سريانه على عرض أمازون، فاسأل البائع عنه قبل الطلب. لا توجد لدينا تجربة لهذا المنتج، فالحكم هنا على المواصفات المنشورة فقط، والسعر يتغير فراجعه على صفحة الشراء.</p>
+        <p>كبسولة مواصفاتها واضحة: شدّة <bdi dir="ltr">6</bdi>، أرابيكا <bdi dir="ltr">100%</bdi>، عشر كبسولات، وتوافق معلن مع آلات نسبرسو الأصلية. تناسب من يريد كوبًا أخف في الصباح، ولا تناسب من يبحث عن تحميص غامق أو من لديه آلة <bdi dir="ltr">Vertuo</bdi>.</p>
       </aside>
 
       <section class="product-box" aria-label="بيانات المنتج">
         <p><strong>رقم المنتج:</strong> #<bdi dir="ltr">04</bdi></p>
         <p>السعر يتغير، راجعه في صفحة الشراء.</p>
-        <p>الشراء: <bdi dir="ltr">Amazon.ae</bdi></p>
-        <button class="btn btn-buy" type="button" disabled aria-disabled="true">Amazon.ae</button>
-        <p class="caption">الزر غير مفعّل: لا يوجد رابط شراء حقيقي بعد.</p>
+        <a class="btn-store" href="https://www.starbucksathome.com/products/starbucks-blonde-espresso-roast-starbucks-nespresso" rel="noopener">افتح صفحة المنتج الرسمية</a>
       </section>
 
       <section class="related" aria-labelledby="sources-title">
         <h2 id="sources-title">المصادر</h2>
-        <ul><li>صفحة <bdi dir="ltr">UGREEN</bdi> الرسمية، الموديل <bdi dir="ltr">45141</bdi>، قراءة ١٩ ديسمبر ٢٠٢٦ — <a href="https://www.ugreen.com/en-ae/products/ae-45141" rel="nofollow noopener" target="_blank" dir="ltr">https://www.ugreen.com/en-ae/products/ae-45141</a></li></ul>
+        <ul><li>صفحة ستاربكس الرسمية، قراءة ١٩ ديسمبر ٢٠٢٦ — <bdi dir="ltr">https://www.starbucksathome.com/products/starbucks-blonde-espresso-roast-starbucks-nespresso</bdi></li></ul>
       </section>
 
       <section class="related" aria-labelledby="related-title">
@@ -859,7 +966,7 @@ img,svg{max-width:100%;height:auto;display:block}
 
 <footer class="site-footer">
   <div class="wrap">
-    <p><strong>مِقياس</strong> — مراجعات وعروض للخليج. بعض روابط الشراء قد تكون روابط تابعة، ولا تؤثر على رأينا.</p>
+    <p><strong>مِقياس</strong> — مراجعات وعروض لقرّاء الخليج.</p>
     <p>لا تتبّع، ولا ملفات تعريف ارتباط، ولا طلبات شبكة خارجية. كل الملفات محلية داخل مجلد الموقع.</p>
     <nav aria-label="روابط التذييل">
       <a href="index.html">الرئيسية</a>

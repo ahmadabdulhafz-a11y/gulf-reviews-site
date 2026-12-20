@@ -2,9 +2,9 @@
 <html dir="rtl" lang="ar">
 <head>
 <meta charset="utf-8">
-<meta name="mitgo-verification" content="0bde73d3-7622-494e-8231-2635fae75ee6">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="data:,">
 <!-- == SHARED STYLES ==
@@ -12,7 +12,7 @@
      أي تعديل على الأنماط يجب أن يُطبّق في الملفين معاً. == -->
 <style>
 /* ==========================================================================
-   موقع تجريبي — ورقة الأنماط الوحيدة
+   مِقياس — ورقة الأنماط الوحيدة
    منطقي فقط (logical properties): يعمل في الاتجاهين دون نسخة ثانية.
    لا خطوط خارجية، لا صور خارجية، لا أي طلب شبكة من هذه الورقة.
    ========================================================================== */
@@ -463,38 +463,9 @@ img,svg{max-width:100%;height:auto;display:block}
   overflow-wrap:anywhere;
 }
 
-.code-row{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:.5rem;
-  min-width:0;
-  background:var(--accent-soft);
-  border:1px dashed #b6d4c7;
-  border-radius:var(--radius-sm);
-  padding-inline:.65rem;
-  padding-block:.45rem;
-}
 
-.code-label{
-  font-size:.74rem;
-  font-weight:700;
-  color:var(--accent-dark);
-  white-space:nowrap;
-  flex:none;
-}
 
-.code-value{
-  font-size:.9rem;
-  font-weight:700;
-  letter-spacing:.03em;
-  font-variant-numeric:tabular-nums;
-  direction:ltr;
-  unicode-bidi:isolate;
-  overflow-wrap:anywhere;
-  min-width:0;
-  color:var(--ink);
-}
+
 
 .actions{display:flex;gap:.55rem}
 
@@ -514,10 +485,6 @@ img,svg{max-width:100%;height:auto;display:block}
   text-align:center;
   transition:background-color .15s ease,color .15s ease,border-color .15s ease;
 }
-
-.btn-copy{background:var(--surface);border-color:var(--accent);color:var(--accent)}
-.btn-copy:hover{background:var(--accent-soft)}
-.btn-copy[data-copied="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
 
 .btn-buy{background:var(--accent);border-color:var(--accent);color:#fff}
 .btn-buy:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
@@ -760,15 +727,153 @@ img,svg{max-width:100%;height:auto;display:block}
   .article,.card,.product{box-shadow:none}
 }
 
+/* ---------- بطاقات المنتجات ---------- */
+.products{
+  list-style:none;
+  margin:0;
+  margin-block-start:1rem;
+  padding:0;
+  display:grid;
+  grid-template-columns:1fr;
+  gap:.9rem;
+}
 
-  .thumb{display:flex;align-items:center;justify-content:center}
-  .thumb-num{font-size:2.6rem;font-weight:800;letter-spacing:.02em;color:rgba(0,0,0,.28)}
+
+.card-band{
+  block-size:5.5rem;
+  background:linear-gradient(150deg,var(--tone) 0%,var(--tone-2) 100%);
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  padding-inline:1rem;
+}
+.card-band-num{
+  inline-size:2.2rem;
+  block-size:2.2rem;
+  border-radius:10px;
+  background:rgba(255,255,255,.18);
+  border:1px solid rgba(255,255,255,.22);
+  display:grid;
+  place-items:center;
+  color:#fff;
+  font-weight:700;
+  font-size:1rem;
+  line-height:1;
+}
+
+.pcard{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+}
+
+.pcard-head{
+  background:linear-gradient(150deg,var(--tone) 0%,var(--tone-2) 100%);
+  color:#fff;
+  padding:1.1rem 1rem;
+  display:flex;
+  align-items:flex-start;
+  gap:.8rem;
+}
+
+.pcard-num{
+  inline-size:2.4rem;
+  block-size:2.4rem;
+  flex:none;
+  border-radius:12px;
+  background:rgba(255,255,255,.18);
+  border:1px solid rgba(255,255,255,.22);
+  display:grid;
+  place-items:center;
+  font-weight:700;
+  font-size:1.08rem;
+  line-height:1;
+}
+
+.pcard-text{min-width:0}
+
+.pcard-title{
+  margin:0;
+  font-size:1.02rem;
+  font-weight:700;
+  line-height:1.5;
+  overflow-wrap:anywhere;
+}
+
+.pcard-kind{
+  display:block;
+  margin-block-start:.2rem;
+  font-size:.78rem;
+  line-height:1.6;
+  color:rgba(255,255,255,.82);
+}
+
+.pcard-body{
+  padding:1rem;
+  display:flex;
+  flex-direction:column;
+  gap:.6rem;
+  flex:1 1 auto;
+}
+
+.pcard-link{
+  align-self:flex-start;
+  font-size:.86rem;
+  font-weight:700;
+  color:var(--accent-dark);
+  text-underline-offset:3px;
+  min-block-size:32px;
+  display:inline-flex;
+  align-items:center;
+}
+
+.btn-store{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-block-size:44px;
+  padding-inline:.9rem;
+  border-radius:12px;
+  border:1px solid var(--accent);
+  background:var(--accent);
+  color:#fff;
+  font-family:inherit;
+  font-size:.88rem;
+  font-weight:700;
+  line-height:1.4;
+  text-align:center;
+  text-decoration:none;
+  cursor:pointer;
+}
+.btn-store:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
+
+.btn-store[disabled],
+.btn-store[aria-disabled="true"]{
+  background:var(--surface);
+  border-color:var(--line);
+  color:var(--ink-soft);
+  cursor:not-allowed;
+}
+
+.pcard-note{
+  margin:0;
+  font-size:.78rem;
+  line-height:1.7;
+  color:var(--ink-soft);
+}
+
+@media (min-width:600px){ .products{grid-template-columns:repeat(2,1fr)} }
+@media (min-width:960px){ .products{grid-template-columns:repeat(3,1fr)} }
 </style>
 <title>مِقياس — مراجعات وعروض للخليج</title>
-<meta name="description" content="مراجعات عربية موجزة لمنتجات المنزل والقهوة والسيارة، بمواصفات موثّقة من صفحات المصنّع، مكتوبة لقرّاء الخليج.">
+<meta name="description" content="مراجعات عربية هادئة لمنتجات المنزل والقهوة والسيارة، مكتوبة لقرّاء الخليج: مواصفات منشورة، ومن يناسبه المنتج ومن لا يناسبه.">
 </head>
 <body>
-
 
 <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
 
@@ -779,7 +884,7 @@ img,svg{max-width:100%;height:auto;display:block}
         <span class="brand-mark" aria-hidden="true">م</span>
         <span>
           <span class="brand-name">مِقياس</span>
-          <span class="brand-sub">مراجعات وعروض</span>
+          <span class="brand-sub">مراجعات وعروض لقرّاء الخليج</span>
         </span>
       </a>
       <nav class="site-nav" aria-label="التنقل الرئيسي">
@@ -792,7 +897,6 @@ img,svg{max-width:100%;height:auto;display:block}
 </header>
 
 <div class="wrap">
-
 
   <main id="main">
 
@@ -807,21 +911,21 @@ img,svg{max-width:100%;height:auto;display:block}
           <span class="vertical-icon" aria-hidden="true">١</span>
           <div>
             <h3>المنزل</h3>
-            <p>أدوات وأجهزة تُستخدم كل يوم.</p>
+            <p>أدوات وأجهزة تُستخدم كل يوم — مراجعات هادئة.</p>
           </div>
         </li>
         <li class="vertical">
           <span class="vertical-icon" aria-hidden="true">٢</span>
           <div>
             <h3>القهوة</h3>
-            <p>أدوات التحضير المنزلي.</p>
+            <p>أدوات التحضير المنزلي — مراجعات هادئة.</p>
           </div>
         </li>
         <li class="vertical">
           <span class="vertical-icon" aria-hidden="true">٣</span>
           <div>
             <h3>السيارة</h3>
-            <p>مستلزمات وإكسسوارات داخل السيارة.</p>
+            <p>مستلزمات وإكسسوارات داخل السيارة — مراجعات هادئة.</p>
           </div>
         </li>
       </ul>
@@ -835,39 +939,35 @@ img,svg{max-width:100%;height:auto;display:block}
       </div>
       <ul class="grid">
         <li class="card">
-          <div class="thumb" aria-hidden="true"><span class="thumb-num">#٠١</span></div>
+          <div class="card-band" style="--tone:#0f6b57;--tone-2:#0a4c3f" aria-hidden="true"><span class="card-band-num">١</span></div>
           <div class="card-body">
             <div class="card-meta"><span class="pill">عطر</span><span>مراجعة</span></div>
             <h3 class="card-title"><a href="article-01.html">Afnan 9 PM EDP 100 مل: عطر مسائي بتوابل دافئة وفانيلا</a></h3>
             <p class="card-excerpt">عطر Afnan 9 PM أو دو بارفان بحجم ١٠٠ مل من بيت عطور إماراتي، بتوازن فواكه وتوابل دافئة.</p>
-            <div class="card-foot"><span>مراجعة</span><span aria-hidden="true">·</span><span>دقيقتان</span></div>
           </div>
         </li>
         <li class="card">
-          <div class="thumb" aria-hidden="true"><span class="thumb-num">#٠٢</span></div>
+          <div class="card-band" style="--tone:#2f4f7a;--tone-2:#22395a" aria-hidden="true"><span class="card-band-num">٢</span></div>
           <div class="card-body">
             <div class="card-meta"><span class="pill">عطر</span><span>مراجعة</span></div>
             <h3 class="card-title"><a href="article-02.html">Rasasi Hawas For Him 100 مل: عطر مائي خشبي منعش للرجال</a></h3>
             <p class="card-excerpt">عطر Rasasi Hawas For Him بحجم ١٠٠ مل من بيت عطور إماراتي، برائحة مائية خشبية.</p>
-            <div class="card-foot"><span>مراجعة</span><span aria-hidden="true">·</span><span>دقيقتان</span></div>
           </div>
         </li>
         <li class="card">
-          <div class="thumb" aria-hidden="true"><span class="thumb-num">#٠٤</span></div>
+          <div class="card-band" style="--tone:#2b3a42;--tone-2:#1e2a30" aria-hidden="true"><span class="card-band-num">٣</span></div>
           <div class="card-body">
             <div class="card-meta"><span class="pill">السيارة</span><span>مراجعة</span></div>
-            <h3 class="card-title"><a href="article-04.html">حامل UGREEN MagSafe للسيارة: خطاف لفتحة التكييف ودوران 360°</a></h3>
+            <h3 class="card-title"><a href="article-03.html">حامل UGREEN MagSafe للسيارة: خطاف لفتحة التكييف ودوران 360°</a></h3>
             <p class="card-excerpt">حامل جوال مغناطيسي من UGREEN لفتحة التكييف، بخطاف معدني ودوران 360 درجة ومغناطيس N52.</p>
-            <div class="card-foot"><span>مراجعة</span><span aria-hidden="true">·</span><span>دقيقتان</span></div>
           </div>
         </li>
         <li class="card">
-          <div class="thumb" aria-hidden="true"><span class="thumb-num">#٠٥</span></div>
+          <div class="card-band" style="--tone:#6b4a2f;--tone-2:#4e3421" aria-hidden="true"><span class="card-band-num">٤</span></div>
           <div class="card-body">
             <div class="card-meta"><span class="pill">القهوة</span><span>مراجعة</span></div>
-            <h3 class="card-title"><a href="article-05.html">كبسولات ستاربكس بلوند إسبريسو من نسبرو: تحميص فاتح وشدّة 6</a></h3>
+            <h3 class="card-title"><a href="article-04.html">كبسولات ستاربكس بلوند إسبريسو من نسبرو: تحميص فاتح وشدّة 6</a></h3>
             <p class="card-excerpt">كبسولات ستاربكس بلوند إسبريسو من نسبرسو، عبوة من عشر كبسولات بتحميص فاتح وشدّة 6.</p>
-            <div class="card-foot"><span>مراجعة</span><span aria-hidden="true">·</span><span>دقيقتان</span></div>
           </div>
         </li>
       </ul>
@@ -877,21 +977,20 @@ img,svg{max-width:100%;height:auto;display:block}
     <section class="section" id="products" aria-labelledby="products-title">
       <div class="section-head">
         <h2 class="section-title" id="products-title">منتجات مختارة</h2>
-        <p class="section-sub">أربعة اختيارات أرسلها الفريق، ولم يُتحقّق منها بعد. لكل منتج رقم، فيمكن الإشارة إلى «المنتج ٤» مثلاً. لا أسعار ولا تقييمات.</p>
+        <p class="section-sub">ثمانية منتجات مرقّمة. لكل منتج رقمه، فيمكن الإشارة إلى «المنتج ٤» مثلاً. المراجعة تُضاف عندما تكتمل.</p>
       </div>
       <ul class="products" id="product-list"></ul>
       <noscript>
-        <p class="notice">هذه القائمة تحتاج <bdi dir="ltr">JavaScript</bdi> لعرض الصفوف الأربعة.</p>
+        <p class="notice">هذه القائمة تحتاج <bdi dir="ltr">JavaScript</bdi> لعرض الصفوف الثمانية.</p>
       </noscript>
-      <p class="sr-only" id="live" role="status" aria-live="polite"></p>
-    </section>
+          </section>
 
   </main>
 </div>
 
 <footer class="site-footer">
   <div class="wrap">
-    <p><strong>مِقياس</strong> — مراجعات وعروض للخليج. بعض روابط الشراء قد تكون روابط تابعة، ولا تؤثر على رأينا.</p>
+    <p><strong>مِقياس</strong> — مراجعات وعروض لقرّاء الخليج.</p>
     <p>لا تتبّع، ولا ملفات تعريف ارتباط، ولا طلبات شبكة خارجية. كل الملفات محلية داخل مجلد الموقع.</p>
     <nav aria-label="روابط التذييل">
       <a href="#products">المنتجات</a>
@@ -903,37 +1002,24 @@ img,svg{max-width:100%;height:auto;display:block}
 <!-- == SITE SCRIPT ==
      مطابق في الملفين. لا طلبات شبكة. == -->
 <script>
-/* ==========================================================================
-   مِقياس — سكربت الصفحة
-   ملف واحد، بلا مكتبات، بلا طلبات شبكة. يعمل من مجلد محلي أو من خدمة ثابتة.
-
-   كل بيانات المنتجات أدناه وهمية. لا أسماء حقيقية، ولا أسعار حقيقية،
-   ولا أكواد خصم فعلية، ولا روابط شراء. راجع README.md لوصف الحقول.
-   ========================================================================== */
 (function () {
   "use strict";
 
-  /* ------------------------------------------------------------------
-     بيانات المنتجات
-     عدد الصفوف = عدد عناصر المصفوفة. لا يوجد صف فارغ أبداً: العنصر
-     المحذوف يختفي بلا أثر، والرقم مكتوب في الحقل لا مشتق من الترتيب.
-     لذلك يمكن أن يقفز الترقيم (١، ٢، ٤، ٥) إذا سُحب منتج مؤقتاً.
-
-     number  : الرقم التسلسلي، يُعرض بالأرقام العربية
-     latin   : اسم المنتج كما يُكتب بالحروف اللاتينية، يُعزل داخل <bdi>
-     kind    : التصنيف بالعربية
-     size    : الحجم أو العدد بالأرقام العربية، أو نص فارغ
-     code    : كود تجريبي واضح؛ زر النسخ ينسخ هذا الحقل كما هو
-     article : صفحة المراجعة الكاملة لهذا المنتج، أو نص فارغ
-     buyLink : رابط الشراء الحقيقي لاحقاً؛ فارغ يعني زر شراء معطّل
-
-     لا يوجد حقل للسعر ولا للتقييم، عن قصد: لم يُتحقّق من أي رقم بعد.
-     ------------------------------------------------------------------ */
+  /* بيانات المنتجات — ثمانية أرقام متسلسلة.
+     name فارغ يعني أن بيانات المنتج لم تُسلَّم بعد: تظهر الخانة برقمها فقط،
+     دون اسم أو تصنيف مخترع.
+     store: رابط مباشر لصفحة المنتج نفسه عند العلامة، بعد التحقق من المطابقة.
+     فارغ يعني أن الرابط لم يُتحقّق منه، فيبقى الزر معطّلاً.
+     لا يوجد حقل للسعر ولا للتقييم: لا نعرض رقمًا لم يُتحقّق منه. */
   var PRODUCTS = [
-    { number: 1, latin: "Afnan 9 PM EDP", kind: "عطر", size: "١٠٠ مل", code: "DEMO-CODE-01", article: "article-01.html", buyLink: "" },
-    { number: 2, latin: "Rasasi Hawas", kind: "عطر", size: "١٠٠ مل", code: "DEMO-CODE-02", article: "article-02.html", buyLink: "" },
-    { number: 4, latin: "UGREEN MagSafe", kind: "حامل هاتف للسيارة", size: "", code: "DEMO-CODE-04", article: "article-04.html", buyLink: "" },
-    { number: 5, latin: "Starbucks Blonde Espresso Nespresso", kind: "كبسولات قهوة", size: "٥٣ غ", code: "DEMO-CODE-05", article: "article-05.html", buyLink: "" }
+    { number: 1, name: "Afnan 9 PM EDP", kind: "عطر", size: "١٠٠ مل", tone: "#0f6b57", tone2: "#0a4c3f", article: "article-01.html", store: "", label: "تصفّح المنتج في المتجر الرسمي" },
+    { number: 2, name: "Rasasi Hawas For Him", kind: "عطر", size: "١٠٠ مل", tone: "#2f4f7a", tone2: "#22395a", article: "article-02.html", store: "https://store.rasasi.com.sa/en/wlqzamr/p2072824605", label: "تصفّح المنتج في المتجر الرسمي" },
+    { number: 3, name: "UGREEN MagSafe", kind: "حامل هاتف للسيارة", size: "", tone: "#2b3a42", tone2: "#1e2a30", article: "article-03.html", store: "https://www.ugreen.com/en-ae/products/ae-45141", label: "تصفّح المنتج في المتجر الرسمي" },
+    { number: 4, name: "Starbucks Blonde Espresso Nespresso", kind: "كبسولات قهوة", size: "", tone: "#6b4a2f", tone2: "#4e3421", article: "article-04.html", store: "https://www.starbucksathome.com/products/starbucks-blonde-espresso-roast-starbucks-nespresso", label: "افتح صفحة المنتج الرسمية" },
+    { number: 5, name: "", kind: "", size: "", tone: "#8a9a92", tone2: "#6c7b74", article: "", store: "", label: "" },
+    { number: 6, name: "", kind: "", size: "", tone: "#8a9a92", tone2: "#6c7b74", article: "", store: "", label: "" },
+    { number: 7, name: "", kind: "", size: "", tone: "#8a9a92", tone2: "#6c7b74", article: "", store: "", label: "" },
+    { number: 8, name: "", kind: "", size: "", tone: "#8a9a92", tone2: "#6c7b74", article: "", store: "", label: "" }
   ];
 
   var ARABIC_DIGITS = ["٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"];
@@ -951,153 +1037,70 @@ img,svg{max-width:100%;height:auto;display:block}
     return node;
   }
 
-  /* عنصر معزول: يمنع الأرقام والكلمات اللاتينية من إرباك اتجاه الجملة العربية */
-  function bdi(text, className) {
-    var node = el("bdi", className, text);
+  /* عنصر معزول: يمنع الأسماء اللاتينية من إرباك اتجاه السطر العربي */
+  function bdi(text) {
+    var node = el("bdi");
     node.setAttribute("dir", "ltr");
+    node.textContent = text;
     return node;
   }
 
-  /* ---------------- النسخ ----------------
-     ينسخ نص حقل الكود الحالي. يجرّب واجهة الحافظة الحديثة،
-     ثم يعود إلى textarea مخفي (يعمل على file:// وبعض المتصفحات القديمة). */
-  function legacyCopy(text) {
-    var area = document.createElement("textarea");
-    area.value = text;
-    area.setAttribute("readonly", "");
-    area.style.position = "fixed";
-    area.style.insetInlineStart = "-9999px";
-    area.style.opacity = "0";
-    document.body.appendChild(area);
-    area.select();
-    try { area.setSelectionRange(0, area.value.length); } catch (error) { /* تجاهل */ }
-    var ok = false;
-    try { ok = document.execCommand("copy"); } catch (error) { ok = false; }
-    document.body.removeChild(area);
-    return ok;
-  }
-
-  function copyText(text) {
-    if (navigator.clipboard && window.isSecureContext) {
-      return navigator.clipboard.writeText(text).then(function () {
-        return true;
-      }).catch(function () {
-        return legacyCopy(text);
-      });
-    }
-    return Promise.resolve(legacyCopy(text));
-  }
-
-  /* ---------------- بناء الصفوف ---------------- */
   var list = document.getElementById("product-list");
   if (!list) { return; }
 
-  var live = document.getElementById("live");
+  function buildCard(product) {
+    var num = toArabicDigits(product.number);
+    var card = el("li", "pcard" + (product.name ? "" : " pcard--pending"));
+    card.style.setProperty("--tone", product.tone);
+    card.style.setProperty("--tone-2", product.tone2);
 
-  function announce(message) {
-    if (!live) { return; }
-    live.textContent = "";
-    window.setTimeout(function () { live.textContent = message; }, 40);
-  }
+    var head = el("div", "pcard-head");
+    var badge = el("span", "pcard-num");
+    badge.appendChild(el("span", "sr-only", "منتج رقم "));
+    badge.appendChild(document.createTextNode(num));
+    head.appendChild(badge);
 
-  function buildProduct(product) {
-    var arabicNumber = toArabicDigits(product.number);
-    var item = el("li", "product");
-
-    var top = el("div", "product-top");
-    var num = el("span", "num");
-    num.appendChild(el("span", "sr-only", "منتج رقم "));
-    num.appendChild(document.createTextNode(arabicNumber));
-    top.appendChild(num);
-    top.appendChild(el("span", "pill", "غير مُتحقّق"));
-    item.appendChild(top);
-
-    var thumb = el("div", "thumb");
-    thumb.setAttribute("aria-hidden", "true");
-    thumb.appendChild(el("span", null, ""));
-    item.appendChild(thumb);
-
-    var nameLine = el("h3", "product-name");
-    nameLine.appendChild(bdi(product.latin));
-    item.appendChild(nameLine);
-
-    item.appendChild(el("p", "product-meta", product.size
-      ? product.kind + " · " + product.size
-      : product.kind));
-
-    var codeRow = el("div", "code-row");
-    codeRow.appendChild(el("span", "code-label", "كود الخصم"));
-    var codeValue = bdi(product.code, "code-value");
-    codeRow.appendChild(codeValue);
-    item.appendChild(codeRow);
-
-    var actions = el("div", "actions");
-
-    var copyBtn = el("button", "btn btn-copy", "نسخ الكود");
-    copyBtn.type = "button";
-    copyBtn.setAttribute("aria-label", "نسخ كود الخصم للمنتج رقم " + arabicNumber);
-
-    var buyBtn = el("button", "btn btn-buy", "شراء");
-    buyBtn.type = "button";
-    buyBtn.setAttribute("aria-label", "شراء المنتج رقم " + arabicNumber + " — زر نموذجي بلا رابط");
-
-    actions.appendChild(copyBtn);
-    actions.appendChild(buyBtn);
-    item.appendChild(actions);
-
-    item.appendChild(el("p", "caption", "السعر والتقييم غير مُتحقّق منهما. زر الشراء غير مفعّل: لا يوجد رابط حقيقي بعد."));
-
-    if (product.article) {
-      var reviewLink = el("a", "product-link", "اقرأ المراجعة");
-      reviewLink.href = product.article;
-      item.appendChild(reviewLink);
+    var text = el("div", "pcard-text");
+    if (product.name) {
+      var title = el("h3", "pcard-title");
+      title.appendChild(bdi(product.name));
+      text.appendChild(title);
+      text.appendChild(el("span", "pcard-kind",
+        product.kind + (product.size ? " · " + product.size : "")));
+    } else {
+      text.appendChild(el("h3", "pcard-title", "المراجعة قيد الإعداد"));
+      text.appendChild(el("span", "pcard-kind", "لم تصل بيانات هذا المنتج بعد"));
     }
+    head.appendChild(text);
+    card.appendChild(head);
 
-    var note = el("p", "note");
-    note.hidden = true;
-    item.appendChild(note);
-
-    /* --- النسخ --- */
-    var resetTimer = null;
-    copyBtn.addEventListener("click", function () {
-      var text = (codeValue.textContent || "").trim();
-      if (!text) {
-        announce("لا يوجد كود في هذا المنتج.");
-        return;
-      }
-      copyText(text).then(function (ok) {
-        if (!ok) {
-          announce("لم يتم النسخ. حدّد الكود وانسخه يدوياً.");
-          return;
-        }
-        copyBtn.textContent = "تم النسخ";
-        copyBtn.setAttribute("data-copied", "true");
-        announce("تم نسخ الكود للمنتج رقم " + arabicNumber);
-        if (resetTimer) { window.clearTimeout(resetTimer); }
-        resetTimer = window.setTimeout(function () {
-          copyBtn.textContent = "نسخ الكود";
-          copyBtn.removeAttribute("data-copied");
-        }, 1800);
-      });
-    });
-
-    /* --- الشراء: معطّل عمداً ---
-       لا انتقال ولا طلب. عند وصول رابط حقيقي، املأ buyLink وحوّل الزر
-       إلى <a href> بعلامة rel="sponsored nofollow" كما في README. */
-    buyBtn.addEventListener("click", function () {
-      note.textContent = "لا يوجد رابط شراء لهذا المنتج. سيُضاف الرابط هنا عند وصول البيانات الحقيقية.";
-      note.hidden = false;
-      announce("زر الشراء غير مفعّل في هذا النموذج.");
-    });
-
-    return item;
+    var body = el("div", "pcard-body");
+    if (product.article) {
+      var link = el("a", "pcard-link", "اقرأ المراجعة");
+      link.href = product.article;
+      body.appendChild(link);
+    }
+    if (product.store) {
+      var buy = el("a", "btn-store", product.label);
+      buy.href = product.store;
+      buy.rel = "noopener";
+      body.appendChild(buy);
+    } else if (product.name) {
+      var off = el("button", "btn-store", product.label);
+      off.type = "button";
+      off.disabled = true;
+      off.setAttribute("aria-disabled", "true");
+      body.appendChild(off);
+      body.appendChild(el("p", "pcard-note", "لا يوجد رابط مباشر متحقَّق لهذا المنتج بعد."));
+    }
+    card.appendChild(body);
+    return card;
   }
 
   PRODUCTS.forEach(function (product) {
-    list.appendChild(buildProduct(product));
+    list.appendChild(buildCard(product));
   });
 }());
-
 </script>
 </body>
 </html>
