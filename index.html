@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="index, follow">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="data:,">
 <!-- == SHARED STYLES ==
@@ -1028,6 +1028,8 @@ img,svg{max-width:100%;height:auto;display:block}
     <p>إفصاح: قد تحتوي بعض الصفحات على روابط تسويق بالعمولة، دون أي تكلفة إضافية على المشتري.</p>
     <nav aria-label="روابط التذييل">
       <a href="#products">المنتجات</a>
+      <a href="about.html">عن الموقع</a>
+      <a href="privacy.html">الخصوصية</a>
       <a href="#main">أعلى الصفحة</a>
     </nav>
   </div>
@@ -1047,14 +1049,14 @@ img,svg{max-width:100%;height:auto;display:block}
      noStore: true يعني ألا يظهر زر ولا سطر انتظار لهذا المنتج.
      لا يوجد حقل للسعر ولا للتقييم: لا نعرض رقمًا لم يُتحقّق منه. */
   var PRODUCTS = [
-    { number: 1, name: "Afnan 9 PM EDP", kind: "عطر", size: "١٠٠ مل", tone: "#0f6b57", tone2: "#0a4c3f", article: "article-01.html", store: "https://afnan.com/products/9-pm", label: "افتح صفحة معلومات المنتج" },
+    { number: 1, name: "Afnan 9 PM EDP", kind: "عطر", size: "١٠٠ مل", tone: "#0f6b57", tone2: "#0a4c3f", article: "article-01.html", store: "", noStore: true, label: "" },
     { number: 2, name: "Rasasi Hawas For Him", kind: "عطر", size: "١٠٠ مل", tone: "#2f4f7a", tone2: "#22395a", article: "article-02.html", store: "https://store.rasasi.com.sa/en/wlqzamr/p2072824605", label: "تصفّح صفحة المنتج" },
     { number: 3, name: "UGREEN MagSafe", kind: "حامل هاتف للسيارة", size: "", tone: "#2b3a42", tone2: "#1e2a30", article: "article-03.html", store: "https://www.ugreen.com/en-ae/products/ae-45141", label: "تصفّح صفحة المنتج" },
     { number: 4, name: "Starbucks Blonde Espresso Nespresso", kind: "كبسولات قهوة", size: "", tone: "#6b4a2f", tone2: "#4e3421", article: "article-04.html", store: "https://www.starbucksathome.com/products/starbucks-blonde-espresso-roast-starbucks-nespresso", label: "افتح صفحة المنتج الرسمية" },
     { number: 5, name: "Nubian Heritage", kind: "غسول جسم بزبدة الشيا الخام", size: "٣٨٤ مل", tone: "#6f6a3f", tone2: "#4f4b2b", article: "article-05.html", store: "https://sa.iherb.com/pr/nubian-heritage-body-wash-raw-shea-butter-13-fl-oz-384-ml/13584", label: "تصفّح صفحة المنتج" },
     { number: 6, name: "SHEIN", kind: "رف تخزين بقاعدة مانعة للانزلاق", size: "لون الجوز", tone: "#5c4033", tone2: "#3f2c23", article: "article-06.html", store: "https://ar.shein.com/1-PC-Shelf-With-Base-Non-Slip-Space-Saving-For-Small-Spaces-Multi-Functional-Storage-Organizer-For-Cosmetics-Spices-Jars-Baskets-Kitchen-Countertop-Decorative-Display-Natural-Finish-Home-Decor-Organization-p-327331032.html", label: "تصفّح صفحة المنتج" },
     { number: 7, name: "DENOKIN KF-JN-02", kind: "ماكينة إسبريسو محمولة", size: "", tone: "#3f5d6b", tone2: "#2c434d", article: "article-07.html", store: "", noStore: true, label: "" },
-    { number: 8, name: "California Gold Nutrition", kind: "جل غسول للوجه", size: "١٧٧ مل", tone: "#7a5c3f", tone2: "#57402b", article: "article-08.html", store: "https://sa.iherb.com/pr/california-gold-nutrition-beauty-vitamin-c-cleanser-enhanced-brightening-gel-cleanser-6-fl-oz-177-ml/98669", label: "تصفّح صفحة المنتج" }
+    { number: 8, name: "California Gold Nutrition", kind: "جل غسول للوجه", size: "١٧٧ مل", tone: "#7a5c3f", tone2: "#57402b", article: "article-08.html", store: "", noStore: true, label: "" }
   ];
 
   var ARABIC_DIGITS = ["٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"];
