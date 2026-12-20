@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ahmadabdulhafz-a11y.github.io/gulf-reviews-site/sitemap.xml
