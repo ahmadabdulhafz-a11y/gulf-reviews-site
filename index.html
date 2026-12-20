@@ -935,7 +935,7 @@ img,svg{max-width:100%;height:auto;display:block}
     <section class="section" id="articles" aria-labelledby="articles-title">
       <div class="section-head">
         <h2 class="section-title" id="articles-title">أحدث المقالات</h2>
-        <p class="section-sub">أربع مراجعات، صفحة مستقلة لكل منتج.</p>
+        <p class="section-sub">ست مراجعات، صفحة مستقلة لكل منتج.</p>
       </div>
       <ul class="grid">
         <li class="card">
@@ -968,6 +968,22 @@ img,svg{max-width:100%;height:auto;display:block}
             <div class="card-meta"><span class="pill">القهوة</span><span>مراجعة</span></div>
             <h3 class="card-title"><a href="article-04.html">كبسولات ستاربكس بلوند إسبريسو من نسبرو: تحميص فاتح وشدّة 6</a></h3>
             <p class="card-excerpt">كبسولات ستاربكس بلوند إسبريسو من نسبرسو، عبوة من عشر كبسولات بتحميص فاتح وشدّة 6.</p>
+          </div>
+        </li>
+        <li class="card">
+          <div class="card-band" style="--tone:#6f6a3f;--tone-2:#4f4b2b" aria-hidden="true"><span class="card-band-num">٥</span></div>
+          <div class="card-body">
+            <div class="card-meta"><span class="pill">عناية</span><span>مراجعة</span></div>
+            <h3 class="card-title"><a href="article-05.html">غسول جسم Nubian Heritage بزبدة الشيا الخام ٣٨٤ مل: المواصفات الكاملة ولمن يناسب</a></h3>
+            <p class="card-excerpt">غسول جسم سائل من Nubian Heritage بنسخة زبدة الشيا الخام، عبوة ٣٨٤ مل، وكود المنتج NBH-13010.</p>
+          </div>
+        </li>
+        <li class="card">
+          <div class="card-band" style="--tone:#5c4033;--tone-2:#3f2c23" aria-hidden="true"><span class="card-band-num">٦</span></div>
+          <div class="card-body">
+            <div class="card-meta"><span class="pill">تنظيم</span><span>مراجعة</span></div>
+            <h3 class="card-title"><a href="article-06.html">رف SHEIN بقاعدة مانعة للانزلاق بلون الجوز: ما تنشره الصفحة ولمن يناسب</a></h3>
+            <p class="card-excerpt">رف تخزين من SHEIN بقاعدة مانعة للانزلاق، بلون الجوز، تصفه الصفحة بأنه لتوفير المساحة في الأماكن الصغيرة.</p>
           </div>
         </li>
       </ul>
@@ -1016,8 +1032,8 @@ img,svg{max-width:100%;height:auto;display:block}
     { number: 2, name: "Rasasi Hawas For Him", kind: "عطر", size: "١٠٠ مل", tone: "#2f4f7a", tone2: "#22395a", article: "article-02.html", store: "https://store.rasasi.com.sa/en/wlqzamr/p2072824605", label: "تصفّح المنتج في المتجر الرسمي" },
     { number: 3, name: "UGREEN MagSafe", kind: "حامل هاتف للسيارة", size: "", tone: "#2b3a42", tone2: "#1e2a30", article: "article-03.html", store: "https://www.ugreen.com/en-ae/products/ae-45141", label: "تصفّح المنتج في المتجر الرسمي" },
     { number: 4, name: "Starbucks Blonde Espresso Nespresso", kind: "كبسولات قهوة", size: "", tone: "#6b4a2f", tone2: "#4e3421", article: "article-04.html", store: "https://www.starbucksathome.com/products/starbucks-blonde-espresso-roast-starbucks-nespresso", label: "افتح صفحة المنتج الرسمية" },
-    { number: 5, name: "", kind: "", size: "", tone: "#8a9a92", tone2: "#6c7b74", article: "", store: "", label: "" },
-    { number: 6, name: "", kind: "", size: "", tone: "#8a9a92", tone2: "#6c7b74", article: "", store: "", label: "" },
+    { number: 5, name: "Nubian Heritage", kind: "غسول جسم بزبدة الشيا الخام", size: "٣٨٤ مل", tone: "#6f6a3f", tone2: "#4f4b2b", article: "article-05.html", store: "", label: "تصفّح المنتج في المتجر الرسمي", note: "بانتظار رابط مباشر متحقَّق لنفس العبوة (٣٨٤ مل، زبدة الشيا الخام) مع شحن إلى السعودية." },
+    { number: 6, name: "SHEIN", kind: "رف تخزين بقاعدة مانعة للانزلاق", size: "لون الجوز", tone: "#5c4033", tone2: "#3f2c23", article: "article-06.html", store: "", label: "تصفّح المنتج في المتجر الرسمي", note: "بانتظار رابط مباشر متحقَّق لنفس الخيار واللون مع شحن إلى السعودية." },
     { number: 7, name: "", kind: "", size: "", tone: "#8a9a92", tone2: "#6c7b74", article: "", store: "", label: "" },
     { number: 8, name: "", kind: "", size: "", tone: "#8a9a92", tone2: "#6c7b74", article: "", store: "", label: "" }
   ];
@@ -1091,7 +1107,7 @@ img,svg{max-width:100%;height:auto;display:block}
       off.disabled = true;
       off.setAttribute("aria-disabled", "true");
       body.appendChild(off);
-      body.appendChild(el("p", "pcard-note", "لا يوجد رابط مباشر متحقَّق لهذا المنتج بعد."));
+      body.appendChild(el("p", "pcard-note", product.note || "لا يوجد رابط مباشر متحقَّق لهذا المنتج بعد."));
     }
     card.appendChild(body);
     return card;

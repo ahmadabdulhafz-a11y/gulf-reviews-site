@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="data:,">
 <!-- == SHARED STYLES ==
@@ -11,7 +12,7 @@
      أي تعديل على الأنماط يجب أن يُطبّق في كل الملفات معاً. == -->
 <style>
 /* ==========================================================================
-   موقع تجريبي — ورقة الأنماط الوحيدة
+   مِقياس — ورقة الأنماط الوحيدة
    منطقي فقط (logical properties): يعمل في الاتجاهين دون نسخة ثانية.
    لا خطوط خارجية، لا صور خارجية، لا أي طلب شبكة من هذه الورقة.
    ========================================================================== */
@@ -462,38 +463,9 @@ img,svg{max-width:100%;height:auto;display:block}
   overflow-wrap:anywhere;
 }
 
-.code-row{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:.5rem;
-  min-width:0;
-  background:var(--accent-soft);
-  border:1px dashed #b6d4c7;
-  border-radius:var(--radius-sm);
-  padding-inline:.65rem;
-  padding-block:.45rem;
-}
 
-.code-label{
-  font-size:.74rem;
-  font-weight:700;
-  color:var(--accent-dark);
-  white-space:nowrap;
-  flex:none;
-}
 
-.code-value{
-  font-size:.9rem;
-  font-weight:700;
-  letter-spacing:.03em;
-  font-variant-numeric:tabular-nums;
-  direction:ltr;
-  unicode-bidi:isolate;
-  overflow-wrap:anywhere;
-  min-width:0;
-  color:var(--ink);
-}
+
 
 .actions{display:flex;gap:.55rem}
 
@@ -513,10 +485,6 @@ img,svg{max-width:100%;height:auto;display:block}
   text-align:center;
   transition:background-color .15s ease,color .15s ease,border-color .15s ease;
 }
-
-.btn-copy{background:var(--surface);border-color:var(--accent);color:var(--accent)}
-.btn-copy:hover{background:var(--accent-soft)}
-.btn-copy[data-copied="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
 
 .btn-buy{background:var(--accent);border-color:var(--accent);color:#fff}
 .btn-buy:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
@@ -759,12 +727,153 @@ img,svg{max-width:100%;height:auto;display:block}
   .article,.card,.product{box-shadow:none}
 }
 
+/* ---------- بطاقات المنتجات ---------- */
+.products{
+  list-style:none;
+  margin:0;
+  margin-block-start:1rem;
+  padding:0;
+  display:grid;
+  grid-template-columns:1fr;
+  gap:.9rem;
+}
+
+
+.card-band{
+  block-size:5.5rem;
+  background:linear-gradient(150deg,var(--tone) 0%,var(--tone-2) 100%);
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  padding-inline:1rem;
+}
+.card-band-num{
+  inline-size:2.2rem;
+  block-size:2.2rem;
+  border-radius:10px;
+  background:rgba(255,255,255,.18);
+  border:1px solid rgba(255,255,255,.22);
+  display:grid;
+  place-items:center;
+  color:#fff;
+  font-weight:700;
+  font-size:1rem;
+  line-height:1;
+}
+
+.pcard{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+}
+
+.pcard-head{
+  background:linear-gradient(150deg,var(--tone) 0%,var(--tone-2) 100%);
+  color:#fff;
+  padding:1.1rem 1rem;
+  display:flex;
+  align-items:flex-start;
+  gap:.8rem;
+}
+
+.pcard-num{
+  inline-size:2.4rem;
+  block-size:2.4rem;
+  flex:none;
+  border-radius:12px;
+  background:rgba(255,255,255,.18);
+  border:1px solid rgba(255,255,255,.22);
+  display:grid;
+  place-items:center;
+  font-weight:700;
+  font-size:1.08rem;
+  line-height:1;
+}
+
+.pcard-text{min-width:0}
+
+.pcard-title{
+  margin:0;
+  font-size:1.02rem;
+  font-weight:700;
+  line-height:1.5;
+  overflow-wrap:anywhere;
+}
+
+.pcard-kind{
+  display:block;
+  margin-block-start:.2rem;
+  font-size:.78rem;
+  line-height:1.6;
+  color:rgba(255,255,255,.82);
+}
+
+.pcard-body{
+  padding:1rem;
+  display:flex;
+  flex-direction:column;
+  gap:.6rem;
+  flex:1 1 auto;
+}
+
+.pcard-link{
+  align-self:flex-start;
+  font-size:.86rem;
+  font-weight:700;
+  color:var(--accent-dark);
+  text-underline-offset:3px;
+  min-block-size:32px;
+  display:inline-flex;
+  align-items:center;
+}
+
+.btn-store{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-block-size:44px;
+  padding-inline:.9rem;
+  border-radius:12px;
+  border:1px solid var(--accent);
+  background:var(--accent);
+  color:#fff;
+  font-family:inherit;
+  font-size:.88rem;
+  font-weight:700;
+  line-height:1.4;
+  text-align:center;
+  text-decoration:none;
+  cursor:pointer;
+}
+.btn-store:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
+
+.btn-store[disabled],
+.btn-store[aria-disabled="true"]{
+  background:var(--surface);
+  border-color:var(--line);
+  color:var(--ink-soft);
+  cursor:not-allowed;
+}
+
+.pcard-note{
+  margin:0;
+  font-size:.78rem;
+  line-height:1.7;
+  color:var(--ink-soft);
+}
+
+@media (min-width:600px){ .products{grid-template-columns:repeat(2,1fr)} }
+@media (min-width:960px){ .products{grid-template-columns:repeat(3,1fr)} }
 </style>
-<title>كبسولات ستاربكس بلوند إسبريسو من نسبرسو: تحميص فاتح وشدّة 6 — مِقياس</title>
-<meta name="description" content="مراجعات عربية موجزة لمنتجات المنزل والقهوة والسيارة، بمواصفات موثّقة من صفحات المصنّع، مكتوبة لقرّاء الخليج.">
+<title>غسول جسم Nubian Heritage بزبدة الشيا الخام ٣٨٤ مل: المواصفات الكاملة ولمن يناسب — مِقياس</title>
+<meta name="description" content="غسول جسم سائل من Nubian Heritage بنسخة زبدة الشيا الخام، عبوة ٣٨٤ مل (١٣ أونصة سائلة)، وكود المنتج NBH-13010. هذه المراجعة لمن يقارن قبل الشراء ويريد ">
 </head>
 <body>
-
 
 <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
 
@@ -792,56 +901,54 @@ img,svg{max-width:100%;height:auto;display:block}
         <a href="index.html">الرئيسية</a><span aria-hidden="true">/</span><a href="index.html#products">المنتجات</a><span aria-hidden="true">/</span><span>#<bdi dir="ltr">05</bdi></span>
       </nav>
 
-      <h1 id="article-title">كبسولات ستاربكس بلوند إسبريسو من نسبرسو: تحميص فاتح وشدّة <bdi dir="ltr">6</bdi></h1>
+      <h1 id="article-title">غسول جسم <bdi dir="ltr">Nubian Heritage</bdi> بزبدة الشيا الخام ٣٨٤ مل: المواصفات الكاملة ولمن يناسب</h1>
 
       <div class="article-meta">
-        <span class="pill">مراجعة قهوة</span>
+        <span class="pill">مراجعة عناية</span>
         <span>المنتج #<bdi dir="ltr">05</bdi></span>
         <span aria-hidden="true">·</span>
         <span>تاريخ قراءة المصادر: ١٩ ديسمبر ٢٠٢٦</span>
       </div>
 
-      <p class="lede">كبسولات ستاربكس بلوند إسبريسو من نسبرسو، عبوة من عشر كبسولات بتحميص فاتح وشدّة <bdi dir="ltr">6</bdi>. هذه المراجعة لمن لديه آلة نسبرسو أصلية ويريد إسبريسو أخف في الصباح. تجد فيها ما تؤكده صفحة ستاربكس الرسمية، وما لا تذكره، ولمن تناسب ولمن لا تناسب.</p>
+      <p class="lede">غسول جسم سائل من <bdi dir="ltr">Nubian Heritage</bdi> بنسخة زبدة الشيا الخام، عبوة ٣٨٤ مل (١٣ أونصة سائلة)، وكود المنتج <bdi dir="ltr">NBH-13010</bdi>. هذه المراجعة لمن يقارن قبل الشراء ويريد أن يعرف المكوّنات والحجم والبيانات المعلنة من صفحة المنتج نفسها. تجد فيها المواصفات المنشورة بمصادرها، ولمن يناسب ولمن لا يناسب، وأسئلة شائعة، وخلاصة قصيرة.</p>
 
       <div class="article-body">
 
-        <h2>المشكلة التي يتناولها</h2>
-        <p>إذا كان إسبريسو الصباح يخرج مرًّا عندك، أو تفضل كوبًا أخف بدون حليب وسكر، فصفحة العلامة تصف هذا التحميص بأنه أخف قوامًا وأكثر نعومة (<bdi dir="ltr">Lighter-bodied and mellow</bdi>)، وملاءمته لك قرارك أنت. والكوب المذكور في الصفحة صغير <bdi dir="ltr">40</bdi> مل أو لونغو <bdi dir="ltr">110</bdi> مل على الكبسولة نفسها.</p>
+        <h2>المشكلة التي يحلها</h2>
+        <p>أصعب ما في شراء غسول جسم من الإنترنت أن الصفحة تكتب سطرين وصف وتترك القارئ بلا قائمة مكوّنات كاملة، ولا حجم بالملّي، ولا كود منتج، فيصل الطلب ويجد العبوة غير ما توقّع أو المكوّنات غير معروفة له. المشكلة هنا في المعلومة الناقصة، لا في البشرة. صفحة هذا المنتج تنشر الحجم وكود المنتج وقائمة المكوّنات والبيانات المعلنة، وهذا ما جمعناه في مكان واحد.</p>
 
-        <h2>ما تقدمه</h2>
-        <ul><li>عبوة من <bdi dir="ltr">10</bdi> كبسولات (<bdi dir="ltr">sleeve of 10 capsules</bdi>).</li><li>تحميص بلوند فاتح، وصفه المنشور: قوام أخف وطعم ناعم (<bdi dir="ltr">Lighter-bodied and mellow</bdi>).</li><li>شدّة <bdi dir="ltr">6</bdi> ضمن فئة <bdi dir="ltr">Blonde</bdi> (<bdi dir="ltr">4–6</bdi>).</li><li>بن <bdi dir="ltr">100%</bdi> أرابيكا.</li><li>من أمريكا اللاتينية.</li><li>كبسولات من <bdi dir="ltr">80%</bdi> ألمنيوم معاد تدويره.</li><li>تحضير: إسبريسو <bdi dir="ltr">40</bdi> مل أو لونغو <bdi dir="ltr">110</bdi> مل في آلة نسبرسو.</li><li>متوافقة مع موديلات <bdi dir="ltr">Nespresso Original</bdi> المذكورة بالاسم في الصفحة، ولا شيء أوسع من ذلك.</li></ul>
+        <h2>ما يقدمه</h2>
+        <ul><li>عبوة ٣٨٤ مل، أي ١٣ أونصة سائلة، كما في عنوان الصفحة وخانة الكمية.</li><li>كود المنتج <bdi dir="ltr">NBH-13010</bdi> منشور في خانة كود المنتج.</li><li>النسخة المعروضة رائحتها زبدة الشيا الخام، وتعرض الصفحة نسخة أخرى باسم <bdi dir="ltr">Goat's milk &amp</bdi>; <bdi dir="ltr">chai</bdi>.</li><li>قائمة المكوّنات منشورة كاملة، وتبدأ بعصير أوراق الألوفيرا والماء و<bdi dir="ltr">decyl glucoside</bdi>.</li><li>زبدة الشيا ومستخلص اللبان ومستخلص المر وزيت الأرغان وحليب الصويا مذكورة بالاسم داخل القائمة.</li><li>بلد التصنيع: الولايات المتحدة، بمكوّنات من أنحاء العالم.</li><li>أبعاد العبوة ٢١٫٦ × ٥٫٨ × ٥٫٨ سم، ووزن الشحن ٠٫٤٥ كجم.</li></ul>
 
         <h2 id="specs-title">جدول المواصفات</h2>
-        <table aria-labelledby="specs-title"><thead><tr><th scope="col">البند</th><th scope="col">القيمة</th></tr></thead><tbody><tr><th scope="row">عدد الكبسولات</th><td><bdi dir="ltr">10</bdi> كبسولات في العبوة</td></tr><tr><th scope="row">التحميص</th><td>بلوند / فاتح</td></tr><tr><th scope="row">الشدّة</th><td><bdi dir="ltr">6</bdi></td></tr><tr><th scope="row">المكوّن</th><td>بن <bdi dir="ltr">100%</bdi> أرابيكا</td></tr><tr><th scope="row">المنشأ</th><td>أمريكا اللاتينية</td></tr><tr><th scope="row">مادة الكبسولة</th><td><bdi dir="ltr">80%</bdi> ألمنيوم معاد تدويره</td></tr><tr><th scope="row">حجم الكوب</th><td>إسبريسو <bdi dir="ltr">40</bdi> مل أو لونغو <bdi dir="ltr">110</bdi> مل</td></tr><tr><th scope="row">التوافق</th><td>موديلات <bdi dir="ltr">Nespresso Original</bdi> المذكورة بالاسم: <bdi dir="ltr">Citiz</bdi>، <bdi dir="ltr">Pixie</bdi>، <bdi dir="ltr">Inissia</bdi>، <bdi dir="ltr">Creatista</bdi>، <bdi dir="ltr">Pixie-Titan</bdi>، <bdi dir="ltr">Essenza-mini</bdi>، <bdi dir="ltr">Creatista Plus</bdi>، <bdi dir="ltr">Lattissima One</bdi>، <bdi dir="ltr">Gran Lattissima</bdi>، <bdi dir="ltr">Ispirazion</bdi>. ولا شيء أوسع من هذه القائمة</td></tr></tbody></table>
-        <div class="notice"><strong>تنبيه على العبوة:</strong> العبوة الموصوفة على صفحة العلامة: <bdi dir="ltr">10</bdi> كبسولات. تحقق من العبوة المصوّرة والمكتوبة (١٠ كبسولات) على صفحة الشراء قبل الطلب.</div>
+        <table aria-labelledby="specs-title"><thead><tr><th scope="col">البند</th><th scope="col">القيمة</th></tr></thead><tbody><tr><th scope="row">الاسم على الصفحة</th><td><bdi dir="ltr">Nubian Heritage, Body Wash, Raw Shea Butter, 13 fl oz (384 ml)</bdi></td></tr><tr><th scope="row">العلامة</th><td><bdi dir="ltr">Nubian Heritage</bdi></td></tr><tr><th scope="row">نوع المنتج</th><td>غسول جسم سائل</td></tr><tr><th scope="row">الحجم</th><td>٣٨٤ مل / ١٣ أونصة سائلة</td></tr><tr><th scope="row">كود المنتج</th><td><bdi dir="ltr">NBH-13010</bdi></td></tr><tr><th scope="row">النسخة</th><td><bdi dir="ltr">Raw shea butter</bdi> (والصفحة تعرض أيضًا <bdi dir="ltr">Goat's milk &amp</bdi>; <bdi dir="ltr">chai</bdi>)</td></tr><tr><th scope="row">المكوّنات</th><td>قائمة كاملة منشورة تبدأ بالألوفيرا والماء و<bdi dir="ltr">decyl glucoside</bdi></td></tr><tr><th scope="row">مكوّنات مذكورة بالاسم</th><td>زبدة الشيا، اللبان، المر، زيت الأرغان، حليب الصويا</td></tr><tr><th scope="row">بيانات مذكورة في صفحة <bdi dir="ltr">iHerb</bdi></th><td><bdi dir="ltr">B Corporation</bdi>، <bdi dir="ltr">Cruelty Free</bdi>، <bdi dir="ltr">No Animal Testing</bdi>، <bdi dir="ltr">Ethically Traded</bdi>، <bdi dir="ltr">Sustainably Produced</bdi></td></tr><tr><th scope="row">بلد التصنيع</th><td>الولايات المتحدة</td></tr><tr><th scope="row">الأبعاد</th><td>٢١٫٦ × ٥٫٨ × ٥٫٨ سم</td></tr><tr><th scope="row">وزن الشحن</th><td>٠٫٤٥ كجم</td></tr><tr><th scope="row">أول إتاحة على الموقع</th><td>٠١/٢٠٠٩</td></tr></tbody></table>
+        <div class="notice"><strong>عن البيانات التي تحمل طابع شهادة:</strong> العبارات <bdi dir="ltr">B Corporation</bdi> و<bdi dir="ltr">Cruelty Free</bdi> و<bdi dir="ltr">No Animal Testing</bdi> و<bdi dir="ltr">Ethically Traded Ingredients</bdi> و<bdi dir="ltr">Sustainably Produced</bdi> منقولة كما تذكرها صفحة <bdi dir="ltr">iHerb</bdi> في نظرة المنتج العامة، ولم نتحقق منها من جهة مانحة مستقلة. ننقلها لأنها منشورة هناك، لا لأننا نؤكدها.</div>
 
         <h2>من يناسبه ومن لا يناسبه</h2>
         <h3>يناسبه</h3>
-        <ul><li>من لديه آلة نسبرسو أصلية من المذكورة بالاسم (بند التوافق).</li><li>من يفضّل تحميصًا فاتحًا وشدّة <bdi dir="ltr">6</bdi> (بندا التحميص والشدّة).</li><li>من يريد كوبًا صغيرًا <bdi dir="ltr">40</bdi> مل أو لونغو <bdi dir="ltr">110</bdi> مل (بند حجم الكوب).</li></ul>
+        <ul><li>من يريد قراءة كل مكوّن قبل الشراء: الصفحة تنشر القائمة كاملة.</li><li>من يهمّه بيانا <bdi dir="ltr">No Animal Testing</bdi> و<bdi dir="ltr">Cruelty Free</bdi>: البيانان مذكوران في صفحة <bdi dir="ltr">iHerb</bdi>، وننقلهما عنها.</li><li>من يريد عبوة ٣٨٤ مل بالضبط: خانة الكمية تقول ٣٨٤ مل.</li><li>من يبحث عن رائحة عشبية حلوة قليلًا: الصفحة تصف الرائحة بأنها نظيفة وحلوة قليلًا وعشبية.</li></ul>
         <h3>لا يناسبه</h3>
-        <ul><li>من يريد تحميصًا غامقًا أو شدّة أعلى (الشدّة <bdi dir="ltr">6</bdi>، والتحميص فاتح).</li><li>من لديه آلة نسبرسو من خط <bdi dir="ltr">Vertuo</bdi> — الصفحة تسرد آلات النسبرسو الأصلية بالاسم ولا تذكر <bdi dir="ltr">Vertuo</bdi> (بند التوافق).</li><li>من يريد نكهات مضافة — المكوّن بن أرابيكا فقط (بند المكوّن).</li></ul>
+        <ul><li>من يريد تركيبة بلا عطر: قائمة المكوّنات المنشورة تضم <bdi dir="ltr">fragrance</bdi>.</li><li>من يريد نسخة حليب الماعز والشاي: الصفحة تعرضها كخيار آخر، وهذه المراجعة تغطي نسخة زبدة الشيا الخام.</li><li>من يريد حجمًا غير ٣٨٤ مل: الصفحة تعرض هذا الحجم لهذه النسخة.</li></ul>
 
         <h2>أسئلة شائعة</h2>
-        <ol><li>كم كبسولة في العبوة؟ <bdi dir="ltr">10</bdi> كبسولات.</li><li>تناسب أي آلة؟ آلات نسبرسو الأصلية المذكورة بالاسم في الصفحة (<bdi dir="ltr">Citiz</bdi>، <bdi dir="ltr">Pixie</bdi>، <bdi dir="ltr">Inissia</bdi>، <bdi dir="ltr">Creatista</bdi>، <bdi dir="ltr">Essenza-mini</bdi>، <bdi dir="ltr">Lattissima One</bdi> وغيرها).</li><li>هل هي قوية أم خفيفة؟ شدّة <bdi dir="ltr">6</bdi> وتحميص فاتح، وصفها المنشور: قوام أخف وطعم ناعم.</li><li>من أين البن؟ أمريكا اللاتينية، بن أرابيكا <bdi dir="ltr">100%</bdi>.</li><li>هل الكبسولات قابلة لإعادة التدوير؟ مصنوعة من <bdi dir="ltr">80%</bdi> ألمنيوم معاد تدويره، والصفحة تحيل إلى برنامج إعادة التدوير.</li></ol>
+        <ol><li>ما حجم العبوة؟ ٣٨٤ مل، أي ١٣ أونصة سائلة.</li><li>ما كود المنتج؟ <bdi dir="ltr">NBH-13010</bdi>.</li><li>هل قائمة المكوّنات منشورة كاملة؟ نعم، وتبدأ بالألوفيرا والماء و<bdi dir="ltr">decyl glucoside</bdi>، وتضم زبدة الشيا واللبان والمر.</li><li>هل في التركيبة عطر؟ نعم، <bdi dir="ltr">fragrance</bdi> مذكور في قائمة المكوّنات.</li><li>من ينتجه؟ الصفحة تقول إنه مصنوع في الولايات المتحدة بمكوّنات من أنحاء العالم.</li></ol>
 
       </div>
 
       <aside class="verdict" aria-labelledby="verdict-title">
         <h2 id="verdict-title">الحكم</h2>
-        <p>كبسولة مواصفاتها واضحة: شدّة <bdi dir="ltr">6</bdi>، أرابيكا <bdi dir="ltr">100%</bdi>، عشر كبسولات، وتوافق معلن مع آلات نسبرسو الأصلية. تناسب من يريد كوبًا أخف في الصباح، ولا تناسب من يبحث عن تحميص غامق أو من لديه آلة <bdi dir="ltr">Vertuo</bdi>. والسعر يتغير فراجعه على صفحة الشراء.</p>
+        <p>غسول جسم بمواصفات معلنة: ٣٨٤ مل، وكود منتج واضح، وقائمة مكوّنات كاملة، وبيانات مذكورة في صفحة <bdi dir="ltr">iHerb</bdi> مثل <bdi dir="ltr">No Animal Testing</bdi> و<bdi dir="ltr">Cruelty Free</bdi>. يناسب من يريد أن يقرأ ما سيشتريه قبل الطلب. لا يناسب من يريد تركيبة بلا عطر. هذا المحتوى مبني على المواصفات المنشورة في صفحة المنتج فقط، ولا يتضمن تجربة استخدام شخصية.</p>
       </aside>
 
       <section class="product-box" aria-label="بيانات المنتج">
         <p><strong>رقم المنتج:</strong> #<bdi dir="ltr">05</bdi></p>
         <p>السعر يتغير، راجعه في صفحة الشراء.</p>
-        <p>الشراء: <bdi dir="ltr">Amazon.ae</bdi></p>
-        <button class="btn btn-buy" type="button" disabled aria-disabled="true">Amazon.ae</button>
-        <p class="caption">الزر غير مفعّل: لا يوجد رابط شراء حقيقي بعد.</p>
+        <a class="btn-store" href="https://sa.iherb.com/pr/nubian-heritage-body-wash-raw-shea-butter-13-fl-oz-384-ml/13584" rel="noopener nofollow" target="_blank">تصفّح المنتج في المتجر الرسمي</a><p class="pcard-note">صفحة المنتج على iHerb السعودية.</p>
       </section>
 
       <section class="related" aria-labelledby="sources-title">
         <h2 id="sources-title">المصادر</h2>
-        <ul><li>صفحة ستاربكس الرسمية، قراءة ١٩ ديسمبر ٢٠٢٦ — <a href="https://www.starbucksathome.com/products/starbucks-blonde-espresso-roast-starbucks-nespresso" rel="nofollow noopener" target="_blank" dir="ltr">https://www.starbucksathome.com/products/starbucks-blonde-espresso-roast-starbucks-nespresso</a></li></ul>
+        <ul><li>صفحة المنتج على <bdi dir="ltr">iHerb</bdi> السعودية، قراءة ٢٠ ديسمبر ٢٠٢٦ — <bdi dir="ltr">https://sa.iherb.com/pr/nubian-heritage-body-wash-raw-shea-butter-13-fl-oz-384-ml/13584</bdi></li></ul>
       </section>
 
       <section class="related" aria-labelledby="related-title">
@@ -859,7 +966,7 @@ img,svg{max-width:100%;height:auto;display:block}
 
 <footer class="site-footer">
   <div class="wrap">
-    <p><strong>مِقياس</strong> — مراجعات وعروض للخليج. بعض روابط الشراء قد تكون روابط تابعة، ولا تؤثر على رأينا.</p>
+    <p><strong>مِقياس</strong> — مراجعات وعروض لقرّاء الخليج.</p>
     <p>لا تتبّع، ولا ملفات تعريف ارتباط، ولا طلبات شبكة خارجية. كل الملفات محلية داخل مجلد الموقع.</p>
     <nav aria-label="روابط التذييل">
       <a href="index.html">الرئيسية</a>
